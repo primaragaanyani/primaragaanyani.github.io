@@ -1186,7 +1186,7 @@ document.addEventListener("keydown",function(e){
  if(drawer.classList.contains("open")){if(e.key==="ArrowLeft")renderDrawer(dIdx-1);if(e.key==="ArrowRight")renderDrawer(dIdx+1)}});
 var navMap={};qa("[data-nav]").forEach(function(a){navMap[a.getAttribute("data-nav")]=a});
 var spy=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){qa("[data-nav]").forEach(function(a){a.classList.remove("on")});var l=navMap[e.target.id];if(l)l.classList.add("on")}})},{rootMargin:"-42% 0px -54% 0px"});
-["tentang","pengalaman","proyek","case-studies","product-lab","keunikan","keahlian","metodologi","perjalanan","biografi","kontak"].forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el)});
+["tentang","pengalaman","proyek","case-studies","product-lab","mini-game","keunikan","keahlian","metodologi","perjalanan","biografi","kontak"].forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el)});
 function countUp(el){var t=parseFloat(el.getAttribute("data-count")),d=parseInt(el.getAttribute("data-dec"),10)||0;
  if(reduce){el.textContent=t.toFixed(d).replace(".",",");return}
  var s=performance.now();(function step(now){var p=Math.min(1,(now-s)/1200),e=1-Math.pow(1-p,3);el.textContent=(t*e).toFixed(d).replace(".",",");if(p<1)requestAnimationFrame(step)})(s)}
