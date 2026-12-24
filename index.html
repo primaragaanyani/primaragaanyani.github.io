@@ -1056,17 +1056,23 @@ q("#bioTxt").addEventListener("click",function(){var b=D.bios[bKey];
 q("#shareBtn").addEventListener("click",function(){if(navigator.share){navigator.share({title:CFG.name,text:CFG.tagline,url:location.href}).catch(function(){})}else copy(location.href,"Tautan profil tersalin.")});
 q("#copyLink").addEventListener("click",function(){copy(location.href,"Tautan halaman tersalin.")});
 
-var pdfModal=q("#pdfModal");
-function openPdf(){pdfModal.classList.add("open");pdfModal.setAttribute("aria-hidden","false");document.body.classList.add("locked");setTimeout(function(){q('[data-pdf="gelap"]').focus()},60)}
-function closePdf(){pdfModal.classList.remove("open");pdfModal.setAttribute("aria-hidden","true");if(!drawer.classList.contains("open"))document.body.classList.remove("locked")}
+var pdfModal=q("#pdfModal"),pdfReturnFocus=null;
+function openPdf(){pdfReturnFocus=document.activeElement;pdfModal.classList.add("open");pdfModal.setAttribute("aria-hidden","false");document.body.classList.add("locked");setTimeout(function(){q('[data-pdf="gelap"]').focus()},60)}
+function closePdf(){pdfModal.classList.remove("open");pdfModal.setAttribute("aria-hidden","true");if(!drawer.classList.contains("open"))document.body.classList.remove("locked");if(pdfReturnFocus&&pdfReturnFocus.focus){pdfReturnFocus.focus();pdfReturnFocus=null}}
 qa("[data-open-pdf]").forEach(function(b){b.addEventListener("click",openPdf)});
 qa("[data-close-pdf]").forEach(function(b){b.addEventListener("click",closePdf)});
 var burger=q("#burger"),navLinks=q("#navLinks");
-function closeMenu(){navLinks.classList.remove("open");burger.classList.remove("on");burger.setAttribute("aria-expanded","false")}
-burger.addEventListener("click",function(){var o=navLinks.classList.toggle("open");burger.classList.toggle("on",o);burger.setAttribute("aria-expanded",String(o))});
+function closeMenu(){navLinks.classList.remove("open");burger.classList.remove("on");burger.setAttribute("aria-expanded","false");burger.setAttribute("aria-label","Buka menu")}
+burger.addEventListener("click",function(){var o=navLinks.classList.toggle("open");burger.classList.toggle("on",o);burger.setAttribute("aria-expanded",String(o));burger.setAttribute("aria-label",o?"Tutup menu":"Buka menu")});
 navLinks.addEventListener("click",function(e){if(e.target.closest("a"))closeMenu()});
 document.addEventListener("keydown",function(e){
  if(e.key==="Escape"){if(drawer.classList.contains("open"))closeDrawer();else if(pdfModal.classList.contains("open"))closePdf();else closeMenu()}
+ if(e.key==="Tab"){
+  var dlg=drawer.classList.contains("open")?drawer:(pdfModal.classList.contains("open")?pdfModal:null);
+  if(dlg){var focusables=qa('button:not([disabled]),a[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])',dlg).filter(function(el){return el.offsetWidth||el.offsetHeight||el.getClientRects().length});
+   if(focusables.length){var first=focusables[0],last=focusables[focusables.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}}
  if(drawer.classList.contains("open")){if(e.key==="ArrowLeft")renderDrawer(dIdx-1);if(e.key==="ArrowRight")renderDrawer(dIdx+1)}});
 var navMap={};qa("[data-nav]").forEach(function(a){navMap[a.getAttribute("data-nav")]=a});
 var spy=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){qa("[data-nav]").forEach(function(a){a.classList.remove("on")});var l=navMap[e.target.id];if(l)l.classList.add("on")}})},{rootMargin:"-42% 0px -54% 0px"});
