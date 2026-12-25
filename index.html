@@ -1645,7 +1645,7 @@ function copy(text,msg){var ok=function(){toast(msg||"Tersalin ke clipboard.")};
 
 var mq=["Administrasi & Data","Dapodik","SAP MM","Power Query","Digital Marketing","AI Video","Kling AI","Seedance","Google Flow","Copywriting","Live Streaming","PHP","Laravel","React","MySQL","Antigravity","Claude Code","Codex","NotebookLM","Project Management"];
 q("#mqTrack").innerHTML=(function(){var one=mq.map(function(t){return '<span>'+esc(t)+' <em>·</em></span>'}).join("");return one+one})();
-q("#highlights").innerHTML=D.highlights.map(function(h){return '<div class="hl"><div class="n" data-count="'+h.n+'" data-dec="'+(h.dec||0)+'">'+(h.href?"SHOW": "0")+(h.href?"":"") +'</div><h4>'+esc(h.h)+'</h4><p>'+esc(h.p)+'</p>'+(h.href?'<button class="showreel-open" type="button" id="showreelOpen">LIHAT SHOWREEL ↗</button>':"")+'</div>'}).join("");
+q("#highlights").innerHTML=D.highlights.map(function(h){return '<div class="hl"><div class="n"'+(h.href?'':' data-count="'+h.n+'" data-dec="'+(h.dec||0)+'"')+' >'+(h.href?"SHOWREEL":"0") +'</div><h4>'+esc(h.h)+'</h4><p>'+esc(h.p)+'</p>'+(h.href?'<button class="showreel-open" type="button" id="showreelOpen">LIHAT SHOWREEL ↗</button>':"")+'</div>'}).join("");
 q("#aboutLead").innerHTML=D.about.map(function(p){return "<p>"+T(p)+"</p>"}).join("");
 q("#coreChips").innerHTML=D.core.map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join("");
 q("#availList").innerHTML=D.avail.map(function(s){return "<li>"+esc(s)+"</li>"}).join("");
@@ -1994,7 +1994,7 @@ q("#gameNext").addEventListener("click",function(){gameScore=0;q("#gameScore").t
 
 
 /* Google Drive showreel preview dialog */
-(function(){
+document.addEventListener("DOMContentLoaded",function(){
  var modal=q("#showreelModal"),openBtn=q("#showreelOpen"),closeBtn=q("#showreelClose");
  if(!modal||!openBtn||!closeBtn)return;
  function close(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";openBtn.focus()}
@@ -2002,7 +2002,7 @@ q("#gameNext").addEventListener("click",function(){gameScore=0;q("#gameScore").t
  closeBtn.addEventListener("click",close);
  modal.addEventListener("click",function(e){if(e.target===modal)close()});
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&modal.classList.contains("open"))close()});
-})();
+});
 </script>
 
 <div class="showreel-modal" id="showreelModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="AI and Creative Showreel"><div class="showreel-dialog"><div class="showreel-dialog-head"><strong>AI & CREATIVE SHOWREEL</strong><button type="button" id="showreelClose" aria-label="Tutup preview">×</button></div><iframe class="showreel-frame" title="Preview folder showreel dari Google Drive" src="https://drive.google.com/embeddedfolderview?id=1x68ONYv7hH99ZaLCRIcv9daSBlTGXr8O#grid" loading="lazy" allow="autoplay"></iframe><div class="showreel-fallback">Jika preview tidak tampil, folder mungkin belum dibagikan sebagai “Siapa saja yang memiliki link”. <a href="https://drive.google.com/drive/folders/1x68ONYv7hH99ZaLCRIcv9daSBlTGXr8O" target="_blank" rel="noopener">Buka showreel langsung di Google Drive ↗</a></div></div></div>
