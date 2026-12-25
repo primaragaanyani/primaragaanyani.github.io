@@ -1320,7 +1320,7 @@ var CFG={
 var q=function(s,r){return (r||document).querySelector(s)},qa=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")};
 var plain=function(s){return String(s).replace(/\*\*(.+?)\*\*/g,"$1").replace(/\*(.+?)\*/g,"$1")};
-var md=function(s){return esc(s).replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")};
+var md=function(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>")};
 var wc=function(t){return plain(t).trim().split(/\s+/).filter(Boolean).length};
 var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var T=function(s){return String(s).replace(/\{\{(\w+)\}\}/g,function(_,k){return CFG[k]!==undefined?CFG[k]:(CFG.dt[k]!==undefined?CFG.dt[k]:"")})};
