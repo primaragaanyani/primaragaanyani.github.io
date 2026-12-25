@@ -153,7 +153,13 @@ short:"Satu tempat yang menampilkan karya, tulisan, dan cara kerja — sekaligus
 background:"Karya dan tulisan tersebar di banyak tempat sehingga sulit dilihat sebagai satu kesatuan.",
 work:["Merancang dan membangun situs portfolio serta halaman CV secara mandiri.","Mengelola hosting, domain, dan konten.","Menyediakan ekspor CV ke PDF langsung dari halaman."],
 stack:["Full-Stack Development","cPanel","VPS","Personal Branding"],
-impact:"Portfolio aktif yang sekaligus menjadi tempat bereksperimen sebelum ide diterapkan pada proyek lain."}],
+impact:"Portfolio aktif yang sekaligus menjadi tempat bereksperimen sebelum ide diterapkan pada proyek lain."},
+{title:"AI & Creative Showreel",meta:"Video Production · AI Visual",year:"2026",tags:["AI & Kreatif"],href:"./projects/showreel/",
+short:"Kumpulan karya video, eksperimen visual, dan eksplorasi produksi kreatif berbasis AI. Halaman showcase khusus dengan akses langsung ke seluruh materi.",
+background:"Showreel menjadi ruang kurasi untuk menampilkan hasil eksplorasi visual dan produksi video dalam satu tempat yang mudah ditinjau.",
+work:["Mengkurasi karya video dan eksperimen visual pilihan.","Mengeksplorasi prompt, komposisi, gerak kamera, pencahayaan, dan kontinuitas visual.","Menyusun materi agar recruiter atau calon kolaborator dapat meninjau karya dengan cepat."],
+stack:["AI Video Production","Kling AI","Seedance","Google Flow","Visual Storytelling","Editing & Color Grading"],
+impact:"Satu halaman terpusat untuk meninjau kumpulan karya kreatif dan membuka folder showreel."}],
 skills:{
 "Administrasi & Data":[
 ["Administrasi perkantoran & tata usaha","Mahir","Kecamatan dan sekolah — korespondensi, notulen, pelaporan"],
@@ -337,7 +343,7 @@ window.addEventListener("resize",function(){qa(".exp-item.open .exp-body").forEa
 var pCats=["Semua","Sistem Sekolah","AI & Kreatif","Desktop & Tooling","Web Personal"],pState="Semua";
 q("#projFilters").innerHTML=pCats.map(function(c,i){return '<button class="f'+(i===0?" on":"")+'" type="button" data-pcat="'+esc(c)+'">'+esc(c)+'</button>'}).join("")+'<span class="f-count" id="projCount"></span>';
 q("#projGrid").innerHTML=D.projects.map(function(p,i){
- return '<button class="pcard'+(p.wide?" wide":"")+'" type="button" data-p="'+i+'" data-tags="'+esc(p.tags.join("|"))+'"><span class="idx" aria-hidden="true">'+("0"+(i+1)).slice(-2)+'</span><span class="pmeta">'+esc(T(p.year))+' · '+esc(T(p.meta))+'</span><h3>'+esc(T(p.title))+'</h3><p>'+esc(p.short)+'</p><span class="ptags">'+p.tags.map(function(t){return "<span>"+esc(t)+"</span>"}).join("")+'</span><span class="pfoot">Lihat detail <span class="arrow">→</span></span></button>';
+ var open=p.href?'<a class="pcard pcard-link'+(p.wide?" wide":"")+'" href="'+esc(p.href)+'" data-tags="'+esc(p.tags.join("|"))+'" target="_self">':'<button class="pcard'+(p.wide?" wide":"")+'" type="button" data-p="'+i+'" data-tags="'+esc(p.tags.join("|"))+'">';var close=p.href?"</a>":"</button>";return open+'<span class="idx" aria-hidden="true">'+("0"+(i+1)).slice(-2)+'</span><span class="pmeta">'+esc(T(p.year))+' · '+esc(T(p.meta))+'</span><h3>'+esc(T(p.title))+'</h3><p>'+esc(p.short)+'</p><span class="ptags">'+p.tags.map(function(t){return "<span>"+esc(t)+"</span>"}).join("")+'</span><span class="pfoot">'+(p.href?"Buka showcase":"Lihat detail")+' <span class="arrow">↗</span></span>'+close;
 }).join("");
 function filterProj(){var n=0;qa(".pcard").forEach(function(c){var ok=pState==="Semua"||c.getAttribute("data-tags").split("|").indexOf(pState)>-1;c.style.display=ok?"":"none";if(ok)n++});q("#projCount").textContent=n+" proyek ditampilkan"}
 q("#projFilters").addEventListener("click",function(e){var b=e.target.closest("[data-pcat]");if(!b)return;pState=b.getAttribute("data-pcat");qa("[data-pcat]").forEach(function(x){x.classList.toggle("on",x===b)});filterProj()});
