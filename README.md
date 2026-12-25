@@ -56,6 +56,7 @@ The site uses a lightweight static architecture and does not require a front-end
 - jsPDF 2.5.1 for client-side PDF generation
 - Fontsource CDN for typography
 - GitHub Pages for static hosting
+- GitHub Actions for lightweight repository and inline JavaScript validation
 
 ### Visual system
 
@@ -70,6 +71,11 @@ The current design direction uses a restrained charcoal and forest-sage palette,
 │   └── css/
 │       └── redesign.css       # Central responsive design system and visual overrides
 ├── README.md                  # Project documentation
+├── manifest.webmanifest      # Browser/app presentation metadata
+├── robots.txt                 # Crawler access policy
+├── sitemap.xml                # Canonical page discovery
+├── .github/workflows/
+│   └── quality.yml            # Automated repository and JS syntax checks
 └── favicon.svg                # Browser tab icon
 ```
 
@@ -91,9 +97,9 @@ No package installation or compilation is required.
 
 The PDF export uses the jsPDF library loaded from a CDN, so an internet connection is required for that feature. The rest of the static page can be inspected locally.
 
-## Deployment
+## Deployment & quality checks
 
-The website is published with GitHub Pages from the repository's `main` branch. Changes pushed to the configured publishing branch are deployed by GitHub Pages.
+The website is published with GitHub Pages from the repository's `main` branch. Changes pushed to the configured publishing branch are deployed by GitHub Pages. A GitHub Actions workflow checks required files, verifies the redesign stylesheet is linked, checks inline JavaScript syntax, and performs a basic stylesheet delimiter check on pushes and pull requests.
 
 Repository: https://github.com/primaragaanyani/primaragaanyani.github.io
 
