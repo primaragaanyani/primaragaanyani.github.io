@@ -692,3 +692,33 @@ document.addEventListener("keydown",function(e){
    var trigger=q("#showreelOpen");if(trigger)trigger.focus();
  }
 });
+
+
+/* Professional gallery: category filters and keyboard-accessible lightbox. */
+(function(){
+ var grid=document.getElementById("professionalGallery"),box=document.getElementById("galleryLightbox");
+ if(!grid||!box)return;
+ var cards=Array.prototype.slice.call(grid.querySelectorAll("[data-gallery-item]"));
+ var active=0,visible=cards.slice(),lastFocus=null;
+ var image=document.getElementById("galleryLightboxImage"),title=document.getElementById("galleryLightboxTitle"),description=document.getElementById("galleryLightboxDescription");
+ function filtered(){return cards.filter(function(card){return !card.hidden})}
+ function filter(value){
+  cards.forEach(function(card){card.hidden=value!=="all"&&card.dataset.category!==value});
+  visible=filtered();
+  document.querySelectorAll("[data-gallery-filter]").forEach(function(btn){var on=btn.dataset.galleryFilter===value;btn.classList.toggle("is-active",on);btn.setAttribute("aria-pressed",String(on))});
+ }
+ function show(index){
+  if(!visible.length)return;active=(index+visible.length)%visible.length;
+  var card=visible[active];image.src=card.dataset.image;image.alt=card.querySelector("img").alt;
+  title.textContent=card.dataset.title;description.textContent=card.dataset.description;
+ }
+ function open(card){visible=filtered();active=visible.indexOf(card);lastFocus=card;show(active);box.classList.add("open");box.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";box.querySelector(".gallery-lightbox-close").focus()}
+ function close(){box.classList.remove("open");box.setAttribute("aria-hidden","true");document.body.style.overflow="";image.removeAttribute("src");if(lastFocus)lastFocus.focus()}
+ document.querySelectorAll("[data-gallery-filter]").forEach(function(btn){btn.addEventListener("click",function(){filter(btn.dataset.galleryFilter)})});
+ grid.addEventListener("click",function(e){var card=e.target.closest("[data-gallery-item]");if(card)open(card)});
+ box.querySelector(".gallery-lightbox-close").addEventListener("click",close);
+ box.querySelector(".gallery-lightbox-prev").addEventListener("click",function(){show(active-1)});
+ box.querySelector(".gallery-lightbox-next").addEventListener("click",function(){show(active+1)});
+ box.addEventListener("click",function(e){if(e.target===box)close()});
+ document.addEventListener("keydown",function(e){if(!box.classList.contains("open"))return;if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(active-1);else if(e.key==="ArrowRight")show(active+1)});
+})();
