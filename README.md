@@ -1,1 +1,110 @@
-# primaragaanyani.github.io
+# Prima Raga Anyani — Professional Portfolio
+
+A personal portfolio and interactive curriculum vitae for **Prima Raga Anyani**, presenting professional experience, education, selected projects, technical competencies, working methods, and contact information in one responsive website.
+
+**Live website:** https://primaragaanyani.github.io/
+
+## Overview
+
+This repository contains the source code for a single-page portfolio built to help recruiters, collaborators, and prospective clients understand the breadth of work across several connected disciplines:
+
+- **Web development:** application development, front-end interfaces, databases, APIs, deployment, and maintenance.
+- **Administration & data operations:** office administration, education data, document control, spreadsheet workflows, validation, and reporting.
+- **Digital marketing & creative production:** content planning, copywriting, social media assets, short-form video, and campaign support.
+- **AI-assisted media production:** structured prompting, visual development, shot continuity, post-production, and quality review.
+- **Project coordination & learning:** requirement gathering, planning, stakeholder communication, instructional design, and user support.
+
+The portfolio emphasizes practical context: what a task involved, how it was approached, which tools were used, and what the work produced. Skill levels are presented as indicative descriptions of experience, not as formal certifications.
+
+## Website sections
+
+| Section | What it contains |
+| --- | --- |
+| Home | Professional introduction, primary areas of work, and contact shortcuts |
+| About | Profile summary, core competencies, availability, and quick facts |
+| Experience | Professional responsibilities and detailed role descriptions |
+| Projects | Selected software, education, creative, and personal projects |
+| Case studies | Context, approach, responsibilities, and documented outcomes |
+| Product lab | Interactive demonstration using clearly identified synthetic sample data |
+| Skills | Searchable, grouped competency cards with expandable details |
+| Methodology | Workflows for documentation, data quality, marketing, and AI video |
+| Career journey | Timeline, education, training, and involvement |
+| Biography | Short, professional, and extended profile versions |
+| Contact | Direct contact links and CV export options |
+
+## Key features
+
+- Responsive layout for desktop, tablet, and mobile screens.
+- Grouped skill cards to make a broad skill set easier to scan without excessive scrolling.
+- Search and category filters for competencies and projects.
+- Expandable experience and project details.
+- Interactive product demonstration with synthetic sample records; it does not display real student information.
+- Biography copy and text export.
+- Client-side CV generation in PDF format, with screen and print-friendly variants.
+- Recruiter view, reading mode, reduced-motion support, and quick navigation.
+- Search-engine and social sharing metadata.
+
+## Technology
+
+The site is intentionally lightweight and does not require a front-end build step.
+
+- HTML5
+- CSS3 (custom properties, Grid, Flexbox, responsive media queries)
+- Vanilla JavaScript
+- jsPDF 2.5.1 for client-side PDF generation
+- Google-hosted web fonts via Fontsource CDN
+- GitHub Pages for hosting
+
+## Repository structure
+
+```text
+.
+├── index.html   # Portfolio markup, styling, content data, and interactions
+├── README.md    # Project documentation
+└── favicon.svg  # Browser tab icon
+```
+
+Most of the portfolio content is maintained in the data objects inside `index.html`. Contact details and date labels are centralized in the `CFG` object so that repeated references can be updated consistently.
+
+## Run locally
+
+No package installation or compilation is required.
+
+1. Clone the repository.
+2. Open `index.html` in a modern browser, or serve the folder with any static HTTP server.
+3. For example, with Python installed:
+
+   ```bash
+   python -m http.server 8000
+   ```
+
+4. Visit `http://localhost:8000`.
+
+The PDF export uses the jsPDF library loaded from a CDN, so an internet connection is required for that feature. The rest of the static page can be inspected locally.
+
+## Deployment
+
+The website is published with GitHub Pages from the repository's `main` branch. Changes pushed to the configured publishing branch are deployed by GitHub Pages.
+
+Repository: https://github.com/primaragaanyani/primaragaanyani.github.io
+
+## Content and accuracy notes
+
+- Experience periods and education details should be kept consistent across the timeline, experience section, biography, and CV export.
+- The SMP Negeri 2 Gambiran experience is presented as **three years (2022–2024)**, covering four concurrent areas of responsibility: administration, Dapodik, curriculum coordination, and teaching.
+- Interactive product-lab records are illustrative synthetic data, not actual student records.
+- Descriptions of tools and skill levels are intended as a professional overview; they should not be interpreted as vendor certification or a claim of proficiency beyond the documented experience.
+
+## Maintenance
+
+When updating the portfolio:
+
+1. Update the relevant content in the data objects in `index.html`.
+2. Keep repeated dates and contact details synchronized through `CFG`.
+3. Check the page at desktop and mobile widths.
+4. Test navigation, filters, expandable cards, biography actions, and both PDF export options.
+5. Review the education and employment timeline for date consistency before publishing.
+
+---
+
+© Prima Raga Anyani. Personal portfolio and professional profile.
