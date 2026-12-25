@@ -1993,18 +1993,42 @@ q("#gameNext").addEventListener("click",function(){gameScore=0;q("#gameScore").t
 })();
 
 
-/* Google Drive showreel preview dialog */
-document.addEventListener("DOMContentLoaded",function(){
- var modal=q("#showreelModal"),openBtn=q("#showreelOpen"),closeBtn=q("#showreelClose");
- if(!modal||!openBtn||!closeBtn)return;
- function close(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";openBtn.focus()}
- openBtn.addEventListener("click",function(){modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";closeBtn.focus()});
- closeBtn.addEventListener("click",close);
- modal.addEventListener("click",function(e){if(e.target===modal)close()});
- document.addEventListener("keydown",function(e){if(e.key==="Escape"&&modal.classList.contains("open"))close()});
+/* Reliable delegated Showreel controls: supports dynamically rendered highlight cards. */
+document.addEventListener("click",function(e){
+ var openBtn=e.target.closest("#showreelOpen");
+ var closeBtn=e.target.closest("#showreelClose");
+ var modal=q("#showreelModal");
+ if(openBtn&&modal){
+   modal.classList.add("open");
+   modal.setAttribute("aria-hidden","false");
+   document.body.style.overflow="hidden";
+   var close=q("#showreelClose"); if(close)close.focus();
+   return;
+ }
+ if(closeBtn&&modal){
+   modal.classList.remove("open");
+   modal.setAttribute("aria-hidden","true");
+   document.body.style.overflow="";
+   var trigger=q("#showreelOpen"); if(trigger)trigger.focus();
+   return;
+ }
+ if(modal&&e.target===modal){
+   modal.classList.remove("open");
+   modal.setAttribute("aria-hidden","true");
+   document.body.style.overflow="";
+ }
+});
+document.addEventListener("keydown",function(e){
+ var modal=q("#showreelModal");
+ if(e.key==="Escape"&&modal&&modal.classList.contains("open")){
+   modal.classList.remove("open");
+   modal.setAttribute("aria-hidden","true");
+   document.body.style.overflow="";
+   var trigger=q("#showreelOpen");if(trigger)trigger.focus();
+ }
 });
 </script>
 
-<div class="showreel-modal" id="showreelModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="AI and Creative Showreel"><div class="showreel-dialog"><div class="showreel-dialog-head"><strong>AI & CREATIVE SHOWREEL</strong><button type="button" id="showreelClose" aria-label="Tutup preview">×</button></div><iframe class="showreel-frame" title="Preview folder showreel dari Google Drive" src="https://drive.google.com/embeddedfolderview?id=1x68ONYv7hH99ZaLCRIcv9daSBlTGXr8O#grid" loading="lazy" allow="autoplay"></iframe><div class="showreel-fallback">Jika preview tidak tampil, folder mungkin belum dibagikan sebagai “Siapa saja yang memiliki link”. <a href="https://drive.google.com/drive/folders/1x68ONYv7hH99ZaLCRIcv9daSBlTGXr8O" target="_blank" rel="noopener">Buka showreel langsung di Google Drive ↗</a></div></div></div>
+<div class="showreel-modal" id="showreelModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="AI and Creative Showreel"><div class="showreel-dialog"><div class="showreel-dialog-head"><strong>AI & CREATIVE SHOWREEL</strong><button type="button" id="showreelClose" aria-label="Tutup preview">×</button></div><iframe class="showreel-frame" title="Preview folder showreel dari Google Drive" src="https://drive.google.com/embeddedfolderview?id=1x68ONYv7hH99ZaLCRIcv9daSBlTGXr8O#grid" loading="lazy" allow="autoplay"></iframe><div class="showreel-fallback">Preview membutuhkan izin akses publik pada folder Google Drive. Jika panel kosong atau diblokir browser, <a href="https://drive.google.com/drive/folders/1x68ONYv7hH99ZaLCRIcv9daSBlTGXr8O" target="_blank" rel="noopener">buka Showreel langsung di Google Drive ↗</a>.</div></div></div>
 </body>
 </html>
