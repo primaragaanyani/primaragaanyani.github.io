@@ -57,7 +57,7 @@ section{padding:112px 0;scroll-margin-top:76px}
 .hl .n{font-family:var(--fb)!important;font-size:34px!important;font-weight:600!important;letter-spacing:-.06em;color:#c2cfb8!important;margin-bottom:22px}
 .hl h4{font-size:13px!important;font-weight:600;color:#edf2e9!important;line-height:1.5}
 .hl p{font-size:11px!important;color:#aab5a8!important;line-height:1.75}
-.showreel-open{border-radius:7px!important;border-color:#586a56!important;background:#202a22!important;color:#dce7d4!important;padding:10px 13px!important;font-size:9px!important}
+.showreel-open{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:7px!important;border-color:#586a56!important;background:#202a22!important;color:#dce7d4!important;padding:10px 13px!important;font-size:9px!important}
 .showreel-open:hover{background:#2a382b!important;border-color:#a9b99b!important;color:#fff!important}
 .about-grid{gap:54px}.about-lead p{color:#c3cdc0;font-size:15px;line-height:1.95;margin-bottom:18px}
 .about-quote{border-left:2px solid #8fa184;background:#18211a;color:#d1dccb;border-radius:0 10px 10px 0;padding:20px 24px}
