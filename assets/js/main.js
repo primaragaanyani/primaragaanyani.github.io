@@ -512,7 +512,7 @@ function buildPdf(mode){
   para(T(p.year)+" - "+T(p.meta),{size:8.5,font:"courier",color:C.acc,lh:4.2,gap:2.6});
   para(p.background,{size:9.5,gap:2});sub("Yang dikerjakan");bul(p.work);
   para("Teknologi: "+p.stack.join(", "),{size:9,gap:2});
-  if(p.href)para("Live project: https://primaragaanyani.github.io/projects/fokus-abadi-mobil/",{size:8.2,color:C.acc,gap:2});
+  if(p.href)para("Live project: "+CFG.siteUrl.replace(/\/$/,"")+"/"+p.href.replace(/^\.\//,""),{size:8.2,color:C.acc,gap:2});
   para("Hasil: "+p.impact,{size:9.5,color:C.pri,gap:5});rule(y-2,60);y+=3});
 
  np();head("03","Keahlian Profesional");
