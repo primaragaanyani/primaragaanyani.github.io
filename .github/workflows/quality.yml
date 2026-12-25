@@ -27,11 +27,12 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
-            .map(match => match[1].trim())
+          const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
+            .filter(match => !/application\\/ld\\+json/i.test(match[1]))
+            .map(match => match[2].trim())
             .filter(Boolean);
           if (!scripts.length) throw new Error('No inline JavaScript found');
-          fs.writeFileSync('/tmp/portfolio-inline.js', scripts.join('\n;\n'));
+          fs.writeFileSync('/tmp/portfolio-inline.js', scripts.join('\\n;\\n'));
           NODE
           node --check /tmp/portfolio-inline.js
       - name: Check stylesheet delimiters
