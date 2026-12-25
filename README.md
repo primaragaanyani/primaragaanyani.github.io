@@ -40,31 +40,40 @@ The portfolio emphasizes practical context: what a task involved, how it was app
 - Expandable experience and project details.
 - Interactive product demonstration with synthetic sample records; it does not display real student information.
 - Biography copy and text export.
+- AI & Creative Showreel preview modal linked to a public Google Drive folder, with a direct-link fallback.
+- Prima Assist, a local portfolio-grounded question helper (keyword/intent matching; not a generative AI service).
 - Client-side CV generation in PDF format, with screen and print-friendly variants.
 - Recruiter view, reading mode, reduced-motion support, and quick navigation.
 - Search-engine and social sharing metadata.
 
-## Technology
+## Technology & design architecture
 
-The site is intentionally lightweight and does not require a front-end build step.
+The site uses a lightweight static architecture and does not require a front-end build step.
 
-- HTML5
-- CSS3 (custom properties, Grid, Flexbox, responsive media queries)
-- Vanilla JavaScript
+- HTML5 semantic markup
+- CSS3 design tokens, responsive Grid/Flexbox, motion preferences, and a dedicated visual redesign stylesheet
+- Vanilla JavaScript for portfolio data, navigation, filters, dialogs, PDF export, product demonstrations, and local assistant search
 - jsPDF 2.5.1 for client-side PDF generation
-- Google-hosted web fonts via Fontsource CDN
-- GitHub Pages for hosting
+- Fontsource CDN for typography
+- GitHub Pages for static hosting
+
+### Visual system
+
+The current design direction uses a restrained charcoal and forest-sage palette, warm high-contrast typography, consistent card surfaces, subtle borders, and responsive spacing. The design layer is maintained separately from the existing content and interaction logic so visual updates can be made without rewriting portfolio data.
 
 ## Repository structure
 
 ```text
 .
-├── index.html   # Portfolio markup, styling, content data, and interactions
-├── README.md    # Project documentation
-└── favicon.svg  # Browser tab icon
+├── index.html                 # Semantic page structure, content data, and interactions
+├── assets/
+│   └── css/
+│       └── redesign.css       # Central responsive design system and visual overrides
+├── README.md                  # Project documentation
+└── favicon.svg                # Browser tab icon
 ```
 
-Most of the portfolio content is maintained in the data objects inside `index.html`. Contact details and date labels are centralized in the `CFG` object so that repeated references can be updated consistently.
+Portfolio content and the `CFG` configuration (contact details and date labels) remain centralized in `index.html`. The dedicated stylesheet controls the site-wide visual language. The existing JavaScript remains framework-free; a Web Worker is not currently necessary for the workload.
 
 ## Run locally
 
