@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prima Raga Anyani — Full-Stack Developer & Digital Solutions Specialist</title>
-<meta name="description" content="Portfolio dan CV Prima Raga Anyani: Full-Stack Developer & Digital Solutions Specialist dengan pengalaman pengembangan web, data management, administrasi pendidikan, digital marketing, dan AI video production. Banyuwangi, Indonesia.">
+<meta name="description" content="Portfolio profesional Prima Raga Anyani: pengembangan web, administrasi dan data, digital marketing, produksi konten AI, project management, serta pengalaman lintas sektor. Berbasis di Banyuwangi, Indonesia.">
 <meta property="og:title" content="Prima Raga Anyani — Full-Stack Developer & Digital Solutions Specialist">
-<meta property="og:description" content="Portfolio profesional: pengembangan web, solusi digital, data management, administrasi, digital marketing, dan produksi video AI.">
+<meta property="og:description" content="Profil profesional, pengalaman, proyek, kompetensi, dan solusi digital di bidang web development, data management, digital marketing, serta produksi konten AI.">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Prima Raga Anyani — Portfolio">
 <meta property="og:url" content="https://primaragaanyani.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Prima Raga Anyani — Full-Stack Developer & Digital Solutions Specialist">
-<meta name="twitter:description" content="Portfolio profesional: web development, data management, administrasi, digital marketing, dan produksi video AI.">
+<meta name="twitter:description" content="Profil profesional, pengalaman, proyek, dan kompetensi dalam web development, data management, digital marketing, serta produksi konten AI.">
 <meta name="theme-color" content="#080A0D">
 <link rel="canonical" href="https://primaragaanyani.github.io/">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
@@ -1015,6 +1015,37 @@ body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{anim
  #ambientCanvas{display:none!important}
 }
 
+
+/* PROFESSIONAL SKILLS CARDS — compact overview with progressive disclosure */
+#skillList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.skill-card{min-width:0;border:1px solid #34443b;border-radius:12px;background:linear-gradient(145deg,#111a1e,#0b1215);box-shadow:0 12px 32px rgba(0,0,0,.16);overflow:hidden;transition:border-color .2s ease,transform .2s ease}
+.skill-card:hover{border-color:#71834a;transform:translateY(-2px)}
+.skill-card[open]{border-color:rgba(199,245,45,.58)}
+.skill-card summary{display:block;cursor:pointer;list-style:none;padding:20px 20px 18px}
+.skill-card summary::-webkit-details-marker{display:none}
+.skill-card-top{display:grid;grid-template-columns:34px minmax(0,1fr) auto 18px;gap:12px;align-items:center}
+.skill-card-index{display:grid;place-items:center;width:32px;height:32px;border:1px solid #526248;border-radius:8px;color:#c7f52d;font:10px var(--fm)}
+.skill-card-title{min-width:0}
+.skill-card-title strong{display:block;color:#f1f7f2;font-size:14px;font-weight:700;line-height:1.35}
+.skill-card-title small{display:block;margin-top:5px;color:#aebdb5;font-size:11px;line-height:1.55}
+.skill-card-count{color:#c7f52d;font:9px var(--fm);letter-spacing:.06em;white-space:nowrap}
+.skill-card-chevron{color:#dfff86;font-size:17px;text-align:center;transition:transform .2s ease}
+.skill-card[open] .skill-card-chevron{transform:rotate(45deg)}
+.skill-card-preview{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0 46px}
+.skill-preview{display:inline-flex;max-width:100%;padding:5px 8px;border:1px solid #34483c;border-radius:5px;color:#c8d5cc;font-size:10px;line-height:1.4}
+.skill-card-body{padding:0 16px 16px;border-top:1px solid #2b3c33}
+.skill-card-body .srow{display:grid;grid-template-columns:minmax(130px,1fr) 120px;gap:7px 14px;padding:13px 5px;border-bottom:1px solid #26362f}
+.skill-card-body .srow:last-child{border-bottom:0}
+.skill-card-body .srow .name{font-size:12px;color:#edf4ef}
+.skill-card-body .srow .meter{gap:7px}
+.skill-card-body .meter small{width:62px;font-size:8px}
+.skill-card-body .srow .ev{grid-column:1/-1;font-size:11px;line-height:1.55;color:#aebdb5}
+#keahlian .skill-bar{align-items:flex-start}
+#keahlian .skill-bar .filters{max-width:100%}
+#keahlian .skill-bar .search{max-width:420px}
+@media(max-width:760px){#skillList{grid-template-columns:1fr}.skill-card-top{grid-template-columns:32px minmax(0,1fr) 18px}.skill-card-count{grid-column:2;grid-row:2}.skill-card-chevron{grid-column:3;grid-row:1}.skill-card-preview{margin-left:44px}}
+@media(max-width:420px){.skill-card summary{padding:16px}.skill-card-body{padding:0 12px 12px}.skill-card-body .srow{grid-template-columns:1fr;gap:5px}.skill-card-body .srow .ev{grid-column:auto}.skill-card-preview{margin-left:0}}
+
 </style>
 </head>
 <body>
@@ -1048,7 +1079,7 @@ body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{anim
 <h1 class="hero-name rv" id="heroName">Prima<span>Raga Anyani</span></h1>
 <div class="hero-rule rv"></div>
 <p class="hero-role rv">Full-Stack Developer <b>·</b> Digital Solutions <b>·</b> Data Management <b>·</b> Digital Marketing <b>·</b> AI Video Production</p>
-<p class="hero-quote rv">“Combining communication, technology and creativity to create meaningful digital content.”</p>
+<p class="hero-quote rv">“Turning complex workflows into clear, useful experiences through technology, structured data, and thoughtful communication.”</p>
 <div class="hero-cta rv no-print">
 <button class="btn solid" type="button" data-open-pdf><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>Unduh CV (PDF)</button>
 <a class="btn" href="#proyek">Lihat Proyek</a>
@@ -1070,7 +1101,7 @@ body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{anim
 
 <section id="tentang"><div class="wrap">
 <div class="highlights rv" id="highlights"></div>
-<div class="sec-head rv"><div class="kicker">01 — Tentang</div><h2>Empat peran sekaligus, satu cara kerja.</h2><p>Administrasi, data, konten, dan kode — dikerjakan dengan standar yang sama: rapi, terverifikasi, dan bisa diserahterimakan.</p></div>
+<div class="sec-head rv"><div class="kicker">01 — Tentang</div><h2>Perspektif lintas fungsi. Eksekusi yang terukur.</h2><p>Menghubungkan kebutuhan pengguna, proses operasional, kualitas data, dan teknologi untuk menghasilkan pekerjaan yang tertata, dapat ditelusuri, serta siap digunakan.</p></div>
 <div class="about-grid">
 <div>
 <div class="about-lead rv" id="aboutLead"></div>
@@ -1129,9 +1160,9 @@ body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{anim
 <article class="unique-item"><small>03 / BUILDER</small><h3>Dari ide sampai bisa dipakai</h3><p>Menggabungkan analisis kebutuhan, pengembangan web, dokumentasi, pengujian, dan pendampingan pengguna dalam satu siklus pengerjaan.</p></article>
 </div></div></section>
 <section id="keahlian"><div class="wrap">
-<div class="sec-head rv"><div class="kicker">07 — Keahlian</div><h2>Kemampuan dengan konteks pemakaian.</h2><p>Mahir — dipakai lintas proyek bertahun-tahun · Terampil — dipakai aktif dalam alur kerja · Eksploratif — dipetakan dan diuji pada skala eksperimen.</p></div>
+<div class="sec-head rv"><div class="kicker">07 — Keahlian</div><h2>Kompetensi terstruktur, relevan dengan pekerjaan.</h2><p>Keahlian dikelompokkan berdasarkan fungsi agar mudah dipindai. Setiap kompetensi dilengkapi tingkat penguasaan dan konteks penerapannya — dari administrasi dan analisis data hingga pengembangan produk digital.</p></div>
 <div class="skill-bar rv no-print">
-<label class="search"><span class="sr">Cari keahlian</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="skillSearch" placeholder="Cari… SAP, Power Query, Kling, Laravel, prompt"></label>
+<label class="search"><span class="sr">Cari keahlian</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="skillSearch" placeholder="Cari kompetensi, tools, atau teknologi…"></label>
 <div class="filters" style="margin:0" id="skillFilters"></div>
 </div>
 <div id="skillList" class="rv"></div>
@@ -1282,7 +1313,7 @@ core:["Administrasi Perkantoran & Tata Usaha","Dapodik & Data Management","Docum
 avail:["Bersedia bekerja shift, perjalanan dinas, dan ditempatkan di seluruh Indonesia.","Terbiasa dengan tenggat dan target; mandiri maupun dalam tim.","Siap untuk peran on-site, hybrid, maupun remote."],
 quick:[["Nama",CFG.name],["Basis",CFG.loc],["Pengalaman","Pendidikan · Pemerintahan · Logistik · Otomotif · Usaha Mandiri"],["Ketersediaan","Shift · Dinas · Seluruh Indonesia"]],
 highlights:[
-{n:4,h:"Tahun di SMPN 2 Gambiran",p:"Empat peran berjalan bersamaan: tata usaha, Dapodik, kurikulum, dan mengajar."},
+{n:3,h:"Tahun di SMPN 2 Gambiran",p:"Tiga tahun pengalaman dengan empat tanggung jawab: tata usaha, Dapodik, kurikulum, dan pengajaran."},
 {n:1,h:"Peringkat Pertama BBGP",p:"Pelatihan Pengajaran Informatika Guru SMP Jawa Timur, 2023 · 42 JP."},
 {n:8,h:"Karya terbit di Kling AI",p:"Galeri publik dengan karya terpopuler mencapai 279 likes."},
 {n:3.69,dec:2,h:"IPK D1 PENS",p:"Lulus dengan Pujian — Teknologi Informasi."}],
@@ -1379,7 +1410,7 @@ impact:"Portfolio aktif yang sekaligus menjadi tempat bereksperimen sebelum ide 
 skills:{
 "Administrasi & Data":[
 ["Administrasi perkantoran & tata usaha","Mahir","Kecamatan dan sekolah — korespondensi, notulen, pelaporan"],
-["Dapodik & data pendidikan","Mahir","Empat tahun: entri, validasi, sinkronisasi, backup dan restore"],
+["Dapodik & data pendidikan","Mahir","Tiga tahun: entri, validasi, sinkronisasi, backup dan restore"],
 ["Document control & kearsipan","Mahir","Struktur folder, penomoran surat, arsip fisik dan digital"],
 ["Excel tingkat lanjut","Mahir","VLOOKUP, XLOOKUP, INDEX-MATCH, SUMIFS, COUNTIFS, PivotTable"],
 ["Power Query & dashboard","Terampil","Data cleaning, transformasi, dan penyajian laporan"],
@@ -1580,14 +1611,27 @@ q("#dNext").addEventListener("click",function(){renderDrawer(dIdx+1)});
 var LV={Mahir:92,Terampil:74,Eksploratif:48};
 var sCats=["Semua"].concat(Object.keys(D.skills)),sState={q:"",cat:"Semua"};
 q("#skillFilters").innerHTML=sCats.map(function(c,i){return '<button class="f'+(i===0?" on":"")+'" type="button" data-scat="'+esc(c)+'">'+esc(c)+'</button>'}).join("");
-function renderSkills(){var t=sState.q.toLowerCase(),html="";
+var skillDescriptions={
+ "Administrasi & Data":"Pengelolaan dokumen, tata usaha, data pendidikan, spreadsheet, validasi, dan pelaporan.",
+ "ERP, Pengadaan & Inventory":"Alur pengadaan, pencatatan persediaan, administrasi vendor, dan pemantauan transaksi.",
+ "Digital Marketing & Kreatif":"Strategi konten, komunikasi produk, copywriting, desain, video pendek, dan dukungan kampanye.",
+ "AI Video & Multimodal":"Perancangan prompt, produksi visual, konsistensi karakter, penyuntingan, dan quality control.",
+ "AI Ecosystems & Agentic":"Riset, produktivitas, coding assistant, otomasi, dokumentasi, dan kolaborasi lintas model.",
+ "Web Development & Database":"Pengembangan aplikasi, antarmuka, API, basis data, deployment, dan pemeliharaan.",
+ "Pengajaran & Instructional Design":"Perencanaan pembelajaran, penyusunan materi, asesmen, fasilitasi, dan pendampingan pengguna.",
+ "Project Management":"Analisis kebutuhan, perencanaan, koordinasi stakeholder, pengendalian progres, pengujian, dan serah terima."
+};
+function renderSkills(){var t=sState.q.toLowerCase(),html="",index=0;
  Object.keys(D.skills).forEach(function(cat){
   if(sState.cat!=="Semua"&&sState.cat!==cat)return;
-  var rows=D.skills[cat].filter(function(r){return !t||r.join(" ").toLowerCase().indexOf(t)>-1});
+  var allRows=D.skills[cat],rows=allRows.filter(function(r){return !t||r.join(" ").toLowerCase().indexOf(t)>-1});
   if(!rows.length)return;
-  html+='<div class="skill-group"><h3>'+esc(cat)+'</h3>'+rows.map(function(r){var w=LV[r[1]]||70;
-   return '<div class="srow"><span class="name">'+esc(r[0])+'</span><span class="meter"><span class="track"><i data-w="'+w+'" style="--pw:'+w+'%"></i></span><small>'+esc(r[1])+'</small></span><span class="ev">'+esc(r[2])+'</span></div>'}).join("")+'</div>'});
- q("#skillList").innerHTML=html||'<div class="empty">Tidak ada keahlian yang cocok.</div>';
+  index++;
+  var preview=rows.slice(0,3).map(function(r){return '<span class="skill-preview">'+esc(r[0])+'</span>'}).join("");
+  var items=rows.map(function(r){var w=LV[r[1]]||70;
+   return '<article class="srow"><span class="name">'+esc(r[0])+'</span><span class="meter"><span class="track"><i data-w="'+w+'" style="--pw:'+w+'%"></i></span><small>'+esc(r[1])+'</small></span><span class="ev">'+esc(r[2])+'</span></article>'}).join("");
+  html+='<details class="skill-card"'+(t?' open':'')+'><summary><span class="skill-card-top"><span class="skill-card-index">'+("0"+index).slice(-2)+'</span><span class="skill-card-title"><strong>'+esc(cat)+'</strong><small>'+esc(skillDescriptions[cat]||"Kompetensi dan penerapan profesional.")+'</small></span><span class="skill-card-count">'+rows.length+' / '+allRows.length+' kompetensi</span><span class="skill-card-chevron" aria-hidden="true">＋</span></span><span class="skill-card-preview">'+preview+'</span></summary><div class="skill-card-body">'+items+'</div></details>'});
+ q("#skillList").innerHTML=html||'<div class="empty">Tidak ada kompetensi yang cocok. Coba kata kunci atau kategori lain.</div>';
  requestAnimationFrame(function(){qa("#skillList .track i").forEach(function(b){b.style.width=b.getAttribute("data-w")+"%"})})}
 q("#skillSearch").addEventListener("input",function(e){sState.q=e.target.value.trim();renderSkills()});
 q("#skillFilters").addEventListener("click",function(e){var b=e.target.closest("[data-scat]");if(!b)return;sState.cat=b.getAttribute("data-scat");qa("[data-scat]").forEach(function(x){x.classList.toggle("on",x===b)});renderSkills()});
