@@ -1113,6 +1113,21 @@ body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{anim
   color:#f5f7f2!important;
 }
 
+
+/* Creative showreel preview */
+.showreel-open{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border:1px solid var(--line2);background:transparent;color:var(--accent);font:10px var(--fm);letter-spacing:.12em;cursor:pointer;transition:.2s}
+.showreel-open:hover,.showreel-open:focus-visible{border-color:var(--accent);background:var(--surface2);color:var(--white);outline:none}
+.showreel-modal{position:fixed;inset:0;z-index:1200;background:rgba(3,7,8,.88);display:none;align-items:center;justify-content:center;padding:20px}
+.showreel-modal.open{display:flex}
+.showreel-dialog{width:min(100%,1000px);height:min(82vh,760px);display:flex;flex-direction:column;background:#101916;border:1px solid #465849;border-radius:12px;overflow:hidden;box-shadow:0 24px 90px rgba(0,0,0,.6)}
+.showreel-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #35443a;color:#eef4ed}
+.showreel-dialog-head strong{font-size:13px;letter-spacing:.04em}
+.showreel-dialog-head button{border:1px solid #52634e;background:transparent;color:#eaf3e7;padding:7px 11px;border-radius:6px;font-size:18px;cursor:pointer}
+.showreel-frame{flex:1;width:100%;min-height:0;border:0;background:#0b1110}
+.showreel-fallback{padding:10px 16px;border-top:1px solid #35443a;color:#aebcaf;font-size:11px;line-height:1.6}
+.showreel-fallback a{color:#d6f27b;text-decoration:underline}
+@media(max-width:600px){.showreel-modal{padding:8px}.showreel-dialog{height:88vh;border-radius:9px}.showreel-dialog-head{padding:11px 13px}}
+
 </style>
 </head>
 <body>
@@ -1380,10 +1395,10 @@ core:["Administrasi Perkantoran & Tata Usaha","Dapodik & Data Management","Docum
 avail:["Bersedia bekerja shift, perjalanan dinas, dan ditempatkan di seluruh Indonesia.","Terbiasa dengan tenggat dan target; mandiri maupun dalam tim.","Siap untuk peran on-site, hybrid, maupun remote."],
 quick:[["Nama",CFG.name],["Basis",CFG.loc],["Pengalaman","Pendidikan · Pemerintahan · Logistik · Otomotif · Usaha Mandiri"],["Ketersediaan","Shift · Dinas · Seluruh Indonesia"]],
 highlights:[
-{n:3,h:"Tahun di SMPN 2 Gambiran",p:"Tiga tahun pengalaman dengan empat tanggung jawab: tata usaha, Dapodik, kurikulum, dan pengajaran."},
-{n:1,h:"Peringkat Pertama BBGP",p:"Pelatihan Pengajaran Informatika Guru SMP Jawa Timur, 2023 · 42 JP."},
-{n:8,h:"Karya terbit di Kling AI",p:"Galeri publik dengan karya terpopuler mencapai 279 likes."},
-{n:3.69,dec:2,h:"IPK D1 PENS",p:"Lulus dengan Pujian — Teknologi Informasi."}],
+{n:3,h:"Pengalaman Lintas Fungsi Pendidikan",p:"Menjalankan empat tanggung jawab di SMP Negeri 2 Gambiran: tata usaha, pengelolaan Dapodik, koordinasi kurikulum, dan pengajaran (2022–2024)."},
+{n:1,h:"Prestasi Terbaik — BBGP Jawa Timur",p:"Meraih peringkat pertama dalam Pelatihan Pengajaran Informatika bagi Guru SMP Jawa Timur, 2023 · 42 JP."},
+{n:1,h:"AI & Creative Showreel",p:"Kompilasi pilihan karya video dan eksplorasi visual. Buka preview untuk menelusuri materi showreel.",href:"showreel"},
+{n:3.69,dec:2,h:"Academic Excellence — PENS",p:"Lulusan Diploma 1 Teknologi Informasi dengan predikat Lulus dengan Pujian."}],
 experience:[
 {role:"Digital Marketing & Sales Support",org:"Indomobil / Nissan Banyuwangi",date:CFG.dt.nissan,tag:"Otomotif",
 tags:["Content Pillar","Copywriting","CapCut","Canva","Adobe","Lead Support"],
@@ -1630,7 +1645,7 @@ function copy(text,msg){var ok=function(){toast(msg||"Tersalin ke clipboard.")};
 
 var mq=["Administrasi & Data","Dapodik","SAP MM","Power Query","Digital Marketing","AI Video","Kling AI","Seedance","Google Flow","Copywriting","Live Streaming","PHP","Laravel","React","MySQL","Antigravity","Claude Code","Codex","NotebookLM","Project Management"];
 q("#mqTrack").innerHTML=(function(){var one=mq.map(function(t){return '<span>'+esc(t)+' <em>·</em></span>'}).join("");return one+one})();
-q("#highlights").innerHTML=D.highlights.map(function(h){return '<div class="hl"><div class="n" data-count="'+h.n+'" data-dec="'+(h.dec||0)+'">0</div><h4>'+esc(h.h)+'</h4><p>'+esc(h.p)+'</p></div>'}).join("");
+q("#highlights").innerHTML=D.highlights.map(function(h){return '<div class="hl"><div class="n" data-count="'+h.n+'" data-dec="'+(h.dec||0)+'">'+(h.href?"SHOW": "0")+(h.href?"":"") +'</div><h4>'+esc(h.h)+'</h4><p>'+esc(h.p)+'</p>'+(h.href?'<button class="showreel-open" type="button" id="showreelOpen">LIHAT SHOWREEL ↗</button>':"")+'</div>'}).join("");
 q("#aboutLead").innerHTML=D.about.map(function(p){return "<p>"+T(p)+"</p>"}).join("");
 q("#coreChips").innerHTML=D.core.map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join("");
 q("#availList").innerHTML=D.avail.map(function(s){return "<li>"+esc(s)+"</li>"}).join("");
@@ -1977,6 +1992,19 @@ q("#gameNext").addEventListener("click",function(){gameScore=0;q("#gameScore").t
  document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();if(overlay.classList.contains("open"))close();else open()}else if(e.key==="Escape"&&overlay.classList.contains("open"))close()});
 })();
 
+
+/* Google Drive showreel preview dialog */
+(function(){
+ var modal=q("#showreelModal"),openBtn=q("#showreelOpen"),closeBtn=q("#showreelClose");
+ if(!modal||!openBtn||!closeBtn)return;
+ function close(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";openBtn.focus()}
+ openBtn.addEventListener("click",function(){modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";closeBtn.focus()});
+ closeBtn.addEventListener("click",close);
+ modal.addEventListener("click",function(e){if(e.target===modal)close()});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&modal.classList.contains("open"))close()});
+})();
 </script>
+
+<div class="showreel-modal" id="showreelModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="AI and Creative Showreel"><div class="showreel-dialog"><div class="showreel-dialog-head"><strong>AI & CREATIVE SHOWREEL</strong><button type="button" id="showreelClose" aria-label="Tutup preview">×</button></div><iframe class="showreel-frame" title="Preview folder showreel dari Google Drive" src="https://drive.google.com/embeddedfolderview?id=1x68ONYv7hH99ZaLCRIcv9daSBlTGXr8O#grid" loading="lazy" allow="autoplay"></iframe><div class="showreel-fallback">Jika preview tidak tampil, folder mungkin belum dibagikan sebagai “Siapa saja yang memiliki link”. <a href="https://drive.google.com/drive/folders/1x68ONYv7hH99ZaLCRIcv9daSBlTGXr8O" target="_blank" rel="noopener">Buka showreel langsung di Google Drive ↗</a></div></div></div>
 </body>
 </html>
