@@ -1082,6 +1082,37 @@ body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{anim
 #proyek .pcard:hover .chip{background:rgba(255,255,255,.045)!important;border-color:#53665a!important;color:#d7e3da!important}
 #proyek .pcard{transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease!important}
 
+
+/* FINAL ASSISTANT CHOICE OVERRIDE — restrained, low-glare selection states */
+.assist-panel .assist-choices .assist-choice,
+.assist-panel .assist-choices .assist-choice:visited{
+  background:#17211e!important;
+  border:1px solid #405047!important;
+  color:#d5dfd8!important;
+  box-shadow:none!important;
+  border-radius:8px!important;
+  font-weight:500;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+.assist-panel .assist-choices .assist-choice:hover{
+  background:#202b25!important;
+  border-color:#788b69!important;
+  color:#f0f4ee!important;
+}
+.assist-panel .assist-choices .assist-choice:focus,
+.assist-panel .assist-choices .assist-choice:focus-visible{
+  background:#202b25!important;
+  border-color:#91a77a!important;
+  color:#f0f4ee!important;
+  outline:2px solid rgba(145,167,122,.28)!important;
+  outline-offset:2px;
+}
+.assist-panel .assist-choices .assist-choice:active{
+  background:#26342b!important;
+  border-color:#91a77a!important;
+  color:#f5f7f2!important;
+}
+
 </style>
 </head>
 <body>
