@@ -217,3 +217,44 @@ footer{background:#0b100d!important;border-top:1px solid #303b33!important}
 .gallery-lightbox button:hover{background:rgba(169,185,155,.22);border-color:var(--accent)}
 @media(max-width:900px){.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:190px}}
 @media(max-width:600px){.gallery-toolbar{align-items:flex-start}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:175px;gap:9px}.gallery-card-featured{grid-column:span 2;grid-row:span 1}.gallery-card-tall{grid-row:span 1}.gallery-overlay{padding:12px}.gallery-overlay strong{font-size:12px}.gallery-open{display:none}.gallery-lightbox{padding:60px 12px}.gallery-lightbox figure img{max-height:72vh}.gallery-lightbox-prev{left:8px}.gallery-lightbox-next{right:8px}}
+
+/* Project showcase links */
+.pcard-link{display:flex!important;flex-direction:column;align-items:flex-start;width:100%;height:100%;min-height:230px;text-align:left;text-decoration:none;cursor:pointer}
+.pcard-link .pfoot{margin-top:auto;padding-top:22px;color:#e3eddd!important}
+.pcard-link:hover .pfoot{color:#fff!important}
+.pcard-link:focus-visible{outline:3px solid #d7f4b8!important;outline-offset:4px}
+/* High-contrast recruiter view */
+body.recruiter-mode{--bg:#0b100d;--surface:#171f19;--surface2:#202b22;--white:#f7fbf5;--soft:#e0e9de;--muted:#c0cbbd;--line:#526151;--line2:#71836e;--accent:#d7f4b8;color:#f7fbf5!important}
+body.recruiter-mode .sec-head h2,
+body.recruiter-mode .hero-name,
+body.recruiter-mode .exp-title h3,
+body.recruiter-mode .pcard h3,
+body.recruiter-mode .case-study-card h3{color:#ffffff!important}
+body.recruiter-mode .sec-head p,
+body.recruiter-mode .hero-role,
+body.recruiter-mode .about-lead p,
+body.recruiter-mode .exp-lead,
+body.recruiter-mode .bullets li,
+body.recruiter-mode .pcard p,
+body.recruiter-mode .case-study-card p,
+body.recruiter-mode .kv dd{color:#e0e9de!important}
+body.recruiter-mode .pmeta,
+body.recruiter-mode .exp-date,
+body.recruiter-mode .exp-title p,
+body.recruiter-mode .fact small,
+body.recruiter-mode .label,
+body.recruiter-mode .gallery-note{color:#c0cbbd!important}
+body.recruiter-mode .pcard,
+body.recruiter-mode .case-study-card,
+body.recruiter-mode .panel,
+body.recruiter-mode .exp-item,
+body.recruiter-mode .hl{background:#171f19!important;border-color:#596b57!important}
+body.recruiter-mode .pcard:hover,
+body.recruiter-mode .case-study-card:hover{background:#202b22!important;border-color:#d7f4b8!important}
+body.recruiter-mode .ptags span,
+body.recruiter-mode .chip{background:#263329!important;color:#f0f7ed!important;border-color:#647760!important}
+body.recruiter-mode .f{background:#18221b!important;color:#e5eee2!important;border-color:#71836e!important}
+body.recruiter-mode .f.on{background:#d7f4b8!important;color:#10180f!important;border-color:#d7f4b8!important}
+body.recruiter-mode .recruiter-banner{background:#d7f4b8!important;color:#10180f!important;font-weight:800}
+body.recruiter-mode .recruiter-toggle{background:#d7f4b8!important;color:#10180f!important;border-color:#d7f4b8!important;font-weight:800}
+body.recruiter-mode a:hover{color:#e7ffd6}
