@@ -106,12 +106,13 @@ background:"Kebutuhan perawatan PC yang ripetitif dan tersebar di banyak langkah
 work:["Mengembangkan dan mendokumentasikan aplikasi utilitas Windows Raga PC Care v5.1 dengan PowerShell, WPF/XAML, dan peluncur C#.","Memisahkan tahap code generation, kompilasi di lingkungan ber-compiler, dan pengujian nyata.","Mencatat status uji secara transparan: teruji vs belum teruji.","Menyusun handoff markdown agar pekerjaan bisa dilanjutkan tanpa kehilangan konteks."],
 stack:["PowerShell","WPF / XAML","C#","Agentic Coding","CI Runner","Technical Documentation"],
 impact:"Utilitas terdokumentasi dengan jalur build yang jelas dan status pengujian yang jujur — bukan sekadar kode yang tampak jalan."},
-{title:"Fokus Abadi Mobil Indonesia",meta:"Konsep Promosi & Copywriting",year:"Konsep",tags:["AI & Kreatif"],
-short:"Paket konsep promosi vertikal 9:16 beserta salinan kampanye, dengan perhatian pada safe zone tipografi dan konsistensi warna.",
-background:"Materi promosi perlu siap tayang di kanal vertikal tanpa teks terpotong dan tanpa identitas visual yang berubah-ubah antar aset.",
-work:["Menyusun visual prompt terstruktur: rasio 9:16, safe zone tipografi, pencahayaan, lensa, dan palet warna.","Mengembangkan variasi hook, caption, dan call-to-action sesuai audiens.","Menyiapkan paket aset dan salinan kampanye yang siap diadaptasi ke kanal media sosial."],
-stack:["Structured Visual Prompting","Gemini","ChatGPT","Google Flow","Copywriting","Canva"],
-impact:"Paket promosi vertikal yang konsisten secara visual dan siap dipakai lintas kanal media sosial."},
+{title:"Fokus Abadi Mobil Indonesia",meta:"Website & Progressive Web App Otomotif",year:"2026",tags:["Web & PWA"],
+href:"./projects/fokus-abadi-mobil/",
+short:"Website katalog mobil bekas untuk pasar Surabaya dan Jawa Timur, dilengkapi informasi layanan, galeri unit, simulasi cicilan, serta jalur kontak pelanggan.",
+background:"Calon pembeli membutuhkan satu kanal digital yang membantu mereka mengenali unit, memahami layanan, memperkirakan cicilan, dan menghubungi showroom sebelum datang.",
+work:["Membangun website responsif untuk memperkenalkan katalog mobil bekas dan layanan showroom di Surabaya serta wilayah Jawa Timur.","Menyusun bagian katalog dan galeri unit, informasi tukar tambah, kredit, body repair, dan painting.","Menghadirkan simulasi cicilan sebagai sarana awal bagi calon pelanggan untuk memperkirakan pembiayaan.","Menambahkan manifest aplikasi dan service worker sebagai fondasi Progressive Web App (PWA).","Menyiapkan struktur publikasi website melalui GitHub Pages."],
+stack:["HTML","CSS","JavaScript","Web App Manifest","Service Worker","Progressive Web App","GitHub Pages"],
+impact:"Kanal digital terpadu untuk memperkenalkan unit dan layanan showroom, membantu eksplorasi awal calon pelanggan, serta memudahkan akses dari perangkat mobile."},
 {title:"P5 Digital Marketing & Project Management",meta:"SMP Negeri 2 Gambiran",year:CFG.dt.gambiranShort,tags:["Sistem Sekolah","AI & Kreatif"],wide:true,
 short:"Merancang dan mengelola Projek Penguatan Profil Pelajar Pancasila bertema digital marketing, dengan alur proyek terukur dari perencanaan sampai gelar karya.",
 background:"Hasil proyek siswa sering berhenti sebagai laporan kertas, padahal topiknya justru tentang promosi digital yang butuh karya nyata.",
@@ -345,7 +346,7 @@ expToggle.addEventListener("click",function(){var a=qa(".exp-item"),o=a.filter(f
 syncExp();
 window.addEventListener("resize",function(){qa(".exp-item.open .exp-body").forEach(function(b){b.style.maxHeight="none"})});
 
-var pCats=["Semua","Sistem Sekolah","Mobile Apps","AI & Kreatif","Desktop & Tooling","Web Personal"],pState="Semua";
+var pCats=["Semua","Sistem Sekolah","Mobile Apps","Web & PWA","AI & Kreatif","Desktop & Tooling","Web Personal"],pState="Semua";
 q("#projFilters").innerHTML=pCats.map(function(c,i){return '<button class="f'+(i===0?" on":"")+'" type="button" data-pcat="'+esc(c)+'">'+esc(c)+'</button>'}).join("")+'<span class="f-count" id="projCount"></span>';
 q("#projGrid").innerHTML=D.projects.map(function(p,i){
  var open=p.href?'<a class="pcard pcard-link'+(p.wide?" wide":"")+'" href="'+esc(p.href)+'" data-tags="'+esc(p.tags.join("|"))+'" target="_self">':'<button class="pcard'+(p.wide?" wide":"")+'" type="button" data-p="'+i+'" data-tags="'+esc(p.tags.join("|"))+'">';var close=p.href?"</a>":"</button>";return open+'<span class="idx" aria-hidden="true">'+("0"+(i+1)).slice(-2)+'</span><span class="pmeta">'+esc(T(p.year))+' · '+esc(T(p.meta))+'</span><h3>'+esc(T(p.title))+'</h3><p>'+esc(p.short)+'</p><span class="ptags">'+p.tags.map(function(t){return "<span>"+esc(t)+"</span>"}).join("")+'</span><span class="pfoot">'+(p.href?"Buka showcase":"Lihat detail")+' <span class="arrow">↗</span></span>'+close;
@@ -511,6 +512,7 @@ function buildPdf(mode){
   para(T(p.year)+" - "+T(p.meta),{size:8.5,font:"courier",color:C.acc,lh:4.2,gap:2.6});
   para(p.background,{size:9.5,gap:2});sub("Yang dikerjakan");bul(p.work);
   para("Teknologi: "+p.stack.join(", "),{size:9,gap:2});
+  if(p.href)para("Live project: https://primaragaanyani.github.io/projects/fokus-abadi-mobil/",{size:8.2,color:C.acc,gap:2});
   para("Hasil: "+p.impact,{size:9.5,color:C.pri,gap:5});rule(y-2,60);y+=3});
 
  np();head("03","Keahlian Profesional");
