@@ -1046,6 +1046,33 @@ body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{anim
 @media(max-width:760px){#skillList{grid-template-columns:1fr}.skill-card-top{grid-template-columns:32px minmax(0,1fr) 18px}.skill-card-count{grid-column:2;grid-row:2}.skill-card-chevron{grid-column:3;grid-row:1}.skill-card-preview{margin-left:44px}}
 @media(max-width:420px){.skill-card summary{padding:16px}.skill-card-body{padding:0 12px 12px}.skill-card-body .srow{grid-template-columns:1fr;gap:5px}.skill-card-body .srow .ev{grid-column:auto}.skill-card-preview{margin-left:0}}
 
+
+/* FIX: readable project-card hover/focus state on touch and pointer devices */
+#proyek .pcard,
+#proyek .pcard:hover,
+#proyek .pcard:focus-visible,
+#proyek .pcard:focus-within{
+  background:linear-gradient(145deg,#15231f 0%,#10191b 100%)!important;
+  color:#f3f8f4!important;
+  border-color:rgba(199,245,45,.72)!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.38),0 0 0 1px rgba(199,245,45,.12)!important;
+}
+#proyek .pcard h3,
+#proyek .pcard:hover h3,
+#proyek .pcard:focus-visible h3{color:#f5faf6!important}
+#proyek .pcard p,
+#proyek .pcard:hover p,
+#proyek .pcard:focus-visible p{color:#d0ddd5!important}
+#proyek .pcard .pmeta,
+#proyek .pcard:hover .pmeta,
+#proyek .pcard .pfoot,
+#proyek .pcard:hover .pfoot{color:#d7fa75!important}
+#proyek .pcard .idx,
+#proyek .pcard:hover .idx{-webkit-text-stroke-color:rgba(199,245,45,.65)!important;color:transparent!important}
+#proyek .pcard .chip,
+#proyek .pcard:hover .chip{background:rgba(255,255,255,.045)!important;border-color:#53665a!important;color:#d7e3da!important}
+#proyek .pcard{transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease!important}
+
 </style>
 </head>
 <body>
