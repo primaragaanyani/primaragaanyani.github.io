@@ -1,0 +1,11 @@
+{
+  "name": "Prima Raga Anyani — Professional Portfolio",
+  "short_name": "Prima Raga",
+  "description": "Portfolio profesional Prima Raga Anyani.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101411",
+  "theme_color": "#101411",
+  "lang": "id"
+}
