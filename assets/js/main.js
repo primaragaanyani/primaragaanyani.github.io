@@ -310,7 +310,7 @@ function copy(text,msg){var ok=function(){toast(msg||"Tersalin ke clipboard.")};
 
 var mq=["Administrasi & Data","Dapodik","SAP MM","Power Query","Digital Marketing","AI Video","Kling AI","Seedance","Google Flow","Copywriting","Live Streaming","PHP","Laravel","React","MySQL","Antigravity","Claude Code","Codex","NotebookLM","Project Management"];
 q("#mqTrack").innerHTML=(function(){var one=mq.map(function(t){return '<span>'+esc(t)+' <em>·</em></span>'}).join("");return one+one})();
-q("#highlights").innerHTML=D.highlights.map(function(h){return '<div class="hl"><div class="n"'+(h.href?'':' data-count="'+h.n+'" data-dec="'+(h.dec||0)+'"')+' >'+(h.href?"SHOWREEL":"0") +'</div><h4>'+esc(h.h)+'</h4><p>'+esc(h.p)+'</p>'+(h.href?'<button class="showreel-open" type="button" id="showreelOpen">LIHAT SHOWREEL ↗</button>':"")+'</div>'}).join("");
+q("#highlights").innerHTML=D.highlights.map(function(h){return '<div class="hl"><div class="n"'+(h.href?'':' data-count="'+h.n+'" data-dec="'+(h.dec||0)+'"')+' >'+(h.href?"SHOWREEL":"0") +'</div><h4>'+esc(h.h)+'</h4><p>'+esc(h.p)+'</p>'+(h.href?'<a class="showreel-open" href="https://drive.google.com/drive/folders/1x68ONYv7hH99ZaLCRIcv9daSBlTGXr8O" target="_blank" rel="noopener noreferrer">LIHAT SHOWREEL ↗</a>':"")+'</div>'}).join("");
 q("#aboutLead").innerHTML=D.about.map(function(p){return "<p>"+T(p)+"</p>"}).join("");
 q("#coreChips").innerHTML=D.core.map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join("");
 q("#availList").innerHTML=D.avail.map(function(s){return "<li>"+esc(s)+"</li>"}).join("");
