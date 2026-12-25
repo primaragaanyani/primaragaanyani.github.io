@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jual Mobil ke Fokus Abadi</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f3f5;--card:#fff;--ink:#17171a;--mute:#62626b;--line:#d8d8de;--red:#c4141c;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121214;--card:#1c1c20;--ink:#f2f2f4;--mute:#a2a2ac;--line:#33333a;--red:#e5343c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121214;--card:#1c1c20;--ink:#f2f2f4;--mute:#a2a2ac;--line:#33333a;--red:#e5343c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1,h2,h3{font-family:'Barlow Condensed',system-ui,sans-serif;line-height:1.05;margin:0 0 10px}
+h1{font-size:36px;border-left:8px solid var(--red);padding-left:12px}h2{font-size:28px}h3{font-size:22px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin:12px 0}
+label{display:block;margin:10px 0 0;font-weight:600}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+button{font:600 15px Barlow,system-ui,sans-serif;padding:10px 14px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin:8px 6px 0 0}
+button.p{background:var(--red);border-color:var(--red);color:var(--on)}
+.mute{color:var(--mute)}.tag{display:inline-block;border:1px solid var(--red);border-radius:99px;padding:0 10px;font-weight:600;font-size:14px}
+img{max-width:100%;border-radius:4px;margin-top:8px}
+.stats{display:flex;gap:16px;flex-wrap:wrap}.stats b{font:700 30px 'Barlow Condensed',sans-serif;display:block}
+#msg{color:var(--red);font-weight:600;min-height:24px}
+</style>
+</head>
+<body>
+<main>
+<h1>Jual mobil ke Fokus Abadi</h1>
+<p><a href="./" style="color:var(--red)">Kembali ke katalog</a></p>
+<div id="msg" role="status"></div>
+<div id="app">Memuat...</div>
+</main>
+<script>
+// Alamat API di hosting (wajib https)
+const API='https://anaagency.net/fokus-api/api.php';
+const STATUS={diajukan:'Diajukan',survei:'Survei dijadwalkan',ditawar:'Ditawar',deal:'Deal',selesai:'Selesai',batal:'Batal'};
+let token='',data=null,view='login',open=null,tab='cars',photos={},busy=false;
+try{token=sessionStorage.getItem('fa-token')||''}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rp=n=>'Rp '+Number(n).toLocaleString('id-ID');
+const say=t=>{$('#msg').textContent=t};
+const val=id=>$('#'+id).value.trim();
+const field=(id,label,type='text',extra='')=>`<label for="${id}">${label}</label><input id="${id}" type="${type}" ${extra}>`;
+const btn=(act,text,cls='',id='')=>`<button class="${cls}" data-act="${act}" data-id="${id}">${text}</button>`;
+function setToken(t){token=t;try{t?sessionStorage.setItem('fa-token',t):sessionStorage.removeItem('fa-token')}catch(e){}}
+function reset(){setToken('');data=null;view='login';open=null;photos={}}
+async function api(a,body={}){
+ let r,j;
+ try{r=await fetch(API+'?a='+a,{method:'POST',headers:{'Content-Type':'application/json','X-Token':token},body:JSON.stringify(body)});j=await r.json()}
+ catch(e){throw new Error('Tidak bisa menghubungi server. Periksa internet dan alamat API.')}
+ if(!r.ok){if(r.status===401&&a!=='login'){reset();render()}throw new Error(j.error||'Gagal.')}
+ return j;
+}
+async function load(){if(token)data=await api('data');render()}
+function card(c,staff){
+ let h=`<div class="box"><h3>${esc(c.model)} ${esc(c.year)}</h3><span class="tag">${STATUS[c.status]}</span><p>${Number(c.km).toLocaleString('id-ID')} km, harga diminta ${rp(c.asking_price)}</p>`;
+ if(staff)h+=`<p>Penjual: ${esc(c.seller)}, ${esc(c.city)}<br><a style="color:var(--red)" target="_blank" rel="noopener" href="https://wa.me/${esc(c.whatsapp.replace(/^0/,'62'))}">WhatsApp ${esc(c.whatsapp)}</a></p>`;
+ if(c.survey_date)h+=`<p>Jadwal survei: ${esc(c.survey_date)}</p>`;
+ if(c.offer)h+=`<p><b>Penawaran Fokus Abadi: ${rp(c.offer)}</b></p>`;
+ if(c.staff_note)h+=`<p>Catatan staff: ${esc(c.staff_note)}</p>`;
+ if(open==c.id){
+  h+=`<p>Kondisi: ${esc(c.condition_note)}<br>Dokumen: ${esc(c.documents)}</p>`;
+  if(photos[c.photo_id])h+=`<img src="${esc(photos[c.photo_id])}" alt="Foto mobil">`;
+  if(staff)h+=field('date','Tanggal survei','date',`value="${esc(c.survey_date)}"`)+field('offer','Penawaran (juta rupiah)','number',`value="${c.offer?c.offer/1e6:''}" min="0" step="0.1"`)+field('note','Catatan untuk penjual','text',`value="${esc(c.staff_note)}"`)+
+   `<label for="st">Status</label><select id="st">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${k===c.status?'selected':''}>${v}</option>`).join('')}</select>`+btn('update','Simpan perubahan','p',c.id);
+ }
+ if(!staff&&c.status==='ditawar')h+=btn('yes','Terima penawaran','p',c.id)+btn('no','Tolak penawaran','',c.id);
+ return h+btn('detail',open==c.id?'Tutup detail':'Lihat detail','',c.id)+'</div>';
+}
+function render(){
+ let h;
+ if(data){
+  const staff=data.me.role!=='seller';
+  h=`<h2>Halo, ${esc(data.me.name)}</h2>${btn('refresh','Muat ulang')}${btn('logout','Keluar')}`;
+  if(staff){
+   h+=btn('tab','Pengajuan mobil',tab==='cars'?'p':'','cars')+btn('tab','Daftar penjual',tab==='users'?'p':'','users');
+   h+=tab==='cars'?(data.cars.map(c=>card(c,true)).join('')||'<p>Belum ada pengajuan.</p>'):(data.users.map(u=>`<div class="box"><h3>${esc(u.name)}</h3>${esc(u.whatsapp)}, ${esc(u.city)}<br>${u.total} mobil diajukan</div>`).join('')||'<p>Belum ada penjual.</p>');
+  }else{
+   h+=`<div class="box"><h3>Ajukan mobil</h3>${field('model','Merek dan tipe')}${field('year','Tahun','number')}${field('km','Kilometer','number','min="0"')}${field('ask','Harga yang diminta (juta rupiah)','number','min="1" step="0.1"')}${field('cond','Kondisi mobil')}
+   <label for="docs">Dokumen</label><select id="docs"><option>BPKB dan STNK lengkap</option><option>BPKB masih di leasing</option><option>Dokumen belum lengkap</option></select>${field('photo','Foto mobil (opsional)','file','accept="image/*"')}${btn('submit','Ajukan mobil','p')}</div>
+   <h2>Mobil saya</h2>${data.cars.map(c=>card(c,false)).join('')||'<p>Belum ada mobil. Isi formulir di atas.</p>'}`;
+  }
+ }else if(view==='register'){
+  h=`<div class="box"><h2>Daftar sebagai penjual</h2>${field('name','Nama lengkap')}${field('wa','Nomor WhatsApp','tel')}${field('city','Kota')}${field('pass','Password (minimal 8 karakter)','password')}<p class="mute">Data Anda dipakai Fokus Abadi untuk menindaklanjuti pengajuan.</p>${btn('register','Daftar','p')}${btn('view','Sudah punya akun','','login')}</div>`;
+ }else h=`<div class="box"><h2>Masuk</h2>${field('wa','Nomor WhatsApp','tel')}${field('pass','Password','password')}${btn('login','Masuk','p')}${btn('view','Daftar akun penjual','','register')}</div>`;
+ $('#app').innerHTML=h;
+}
+function shrink(file){return new Promise((ok,no)=>{const i=new Image(),url=URL.createObjectURL(file);
+ i.onload=()=>{const c=document.createElement('canvas'),r=Math.min(1,640/i.width);c.width=i.width*r;c.height=i.height*r;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',.7))};
+ i.onerror=no;i.src=url})}
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-act]');if(!b||busy)return;
+ const act=b.dataset.act,id=b.dataset.id;say('');busy=true;b.disabled=true;
+ try{
+  if(act==='view'){view=id;render()}
+  else if(act==='tab'){tab=id;render()}
+  else if(act==='refresh')await load();
+  else if(act==='logout'){await api('logout').catch(()=>{});reset();render()}
+  else if(act==='detail'){
+   open=open==id?null:id;
+   const c=data.cars.find(x=>x.id==id);
+   if(open&&c.photo_id&&!photos[c.photo_id])photos[c.photo_id]=(await api('photo',{id:c.photo_id})).src;
+   render();
+  }else if(act==='login'||act==='register'){
+   const body={wa:val('wa'),pass:$('#pass').value};
+   if(act==='register'){body.name=val('name');body.city=val('city')}
+   setToken((await api(act,body)).token);await load();
+  }else if(act==='submit'){
+   const body={};['model','year','km','ask','cond','docs'].forEach(k=>body[k]=val(k));
+   const f=$('#photo').files[0];
+   if(f)body.photo=await shrink(f).catch(()=>{throw new Error('Foto tidak bisa dibaca.')});
+   await api('submit',body);await load();say('Mobil sudah diajukan.');
+  }else if(act==='yes'||act==='no'){await api('respond',{id,answer:act==='yes'?'ya':'tidak'});await load()}
+  else if(act==='update'){await api('update',{id,status:val('st'),offer:val('offer'),date:val('date'),note:val('note')});await load();say('Perubahan disimpan.')}
+ }catch(x){say(x.message)}
+ busy=false;b.disabled=false;
+});
+load().catch(x=>{say(x.message);render()});
+</script>
+</body>
+</html>
