@@ -123,3 +123,10 @@ When updating the portfolio:
 ---
 
 © Prima Raga Anyani. Personal portfolio and professional profile.
+
+
+## Professional gallery
+
+A responsive documentation gallery appears after the Projects section. It uses a Bento-style grid, category filters (Teaching, School, Training & Presentation), and an accessible lightbox with keyboard navigation.
+
+The gallery references ten optimized images under `assets/images/gallery/`. Add the contents of the supplied `portfolio-gallery-assets.zip` archive to the repository root so the images resolve at those paths.
