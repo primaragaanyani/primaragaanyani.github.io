@@ -1,0 +1,39 @@
+name: Portfolio quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check required files
+        run: |
+          test -f index.html
+          test -f README.md
+          test -f assets/css/redesign.css
+          grep -q 'assets/css/redesign.css' index.html
+      - name: Validate inline JavaScript syntax
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+            .map(match => match[1].trim())
+            .filter(Boolean);
+          if (!scripts.length) throw new Error('No inline JavaScript found');
+          fs.writeFileSync('/tmp/portfolio-inline.js', scripts.join('\n;\n'));
+          NODE
+          node --check /tmp/portfolio-inline.js
+      - name: Check stylesheet delimiters
+        run: |
+          node -e "const s=require('fs').readFileSync('assets/css/redesign.css','utf8'); if((s.match(/{/g)||[]).length!==(s.match(/}/g)||[]).length) process.exit(1)"
